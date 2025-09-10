@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annamalaiyar Temple - Darshan Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { color:#333; text-align:center; }
+
+#welcome {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background: linear-gradient(120deg, #FF9933, #FF3300);
+    color:white;
+}
+section { min-height:100vh; display:flex; flex-direction:column; justify-content:flex-start; align-items:center; padding:20px; }
+.hidden { display:none; }
+img.logo { width:120px; border-radius:12px; margin-bottom:20px; }
+.btn { background:white; color:#e65100; padding:12px 25px; border-radius:6px; font-weight:bold; font-size:16px; border:none; cursor:pointer; transition:0.3s; }
+.btn:hover { background:#ffe0b2; }
+header { background: linear-gradient(90deg, #ff9800, #e65100); color:white; padding:15px; font-size:22px; font-weight:bold; width:100%; text-align:center; }
+header img { width:60px; height:60px; border-radius:8px; vertical-align:middle; margin-right:10px; }
+main { max-width:900px; margin:20px auto; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:left; }
+h2 { text-align:center; color:#e65100; margin-bottom:20px; }
+form { display:grid; gap:15px; }
+label { font-weight:500; color:#444; display:flex; align-items:center; gap:8px; }
+input, select { padding:10px; border:1px solid #ccc; border-radius:6px; font-size:14px; width:100%; }
+button.book-btn { background:linear-gradient(90deg,#ff9800,#e65100); color:white; border:none; padding:12px; border-radius:6px; cursor:pointer; font-size:16px; font-weight:bold; }
+button.book-btn:hover { background:linear-gradient(90deg,#e65100,#bf360c); }
+ul.updates { text-align:left; max-width:600px; list-style:none; padding:0; }
+ul.updates li { background:#fff3e0; padding:10px; margin:5px 0; border-radius:6px; border:1px solid #ffcc80; }
+.upi-options { display:flex; gap:15px; flex-wrap:wrap; justify-content:center; }
+.upi-options button { background:#fff; border:1px solid #ccc; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:16px; }
+.upi-options button:hover { background:#ffe0b2; }
+</style>
+</head>
+<body>
+
+<!-- Welcome Page -->
+<section id="welcome">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Annamalaiyar_Temple_Main_Tower.jpg" alt="Sivan Temple Tiruvannamalai" class="logo">
+    <h1>Annamalaiyar Temple</h1>
+    <p>🙏 Experience divine blessings with our hassle-free booking 🙏</p>
+    
+    <!-- Temple Address -->
+    <p style="margin-top:15px; font-weight:500;">
+        📍 Sri Sivan Temple, Tiruvannamalai,<br>
+        Tamil Nadu – 606601, India
+    </p>
+
+    <!-- Google Maps Link -->
+    <p>
+        <a href="https://maps.google.com/?q=Tiruvannamalai+Sri+Sivan+Temple" 
+           target="_blank" 
+           style="color:white; font-weight:bold; text-decoration:underline;">
+           🗺️ View on Google Maps
+        </a>
+    </p>
+
+    <!-- Temple Contact Details -->
+    <p style="margin-top:10px; font-weight:500;">
+        📞 +91 98765 43210 | ✉️ info@srisivantemple.com
+    </p>
+
+    <!-- Temple Facilities with Icons -->
+    <p style="margin-top:10px; font-weight:500;">
+        <span style="margin-right:15px;">💧 Water Tank Available</span>
+        <span>🚻 Toilet Facility Available</span>
+    </p>
+
+    <button class="btn" onclick="showPage('booking')">Proceed to Booking</button>
+</section>
+
+<!-- Booking Page -->
+<section id="booking" class="hidden">
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Annamalaiyar_Temple_Main_Tower.jpg" alt="Sivan Temple">
+        Annamalaiyar Temple - Ticket Booking
+    </header>
+    <main>
+        <h2><i class="fas fa-praying-hands"></i> Book Your Special Darshan</h2>
+        <form id="bookingForm">
+            <div>
+                <label><i class="fas fa-user"></i> Name of Devotee(s)</label>
+                <input type="text" id="name" required>
+            </div>
+            <div>
+                <label><i class="fas fa-venus-mars"></i> Age & Gender</label>
+                <div style="display:flex; gap:10px;">
+                    <select id="age" required>
+                        <option value="">Age</option>
+                        <script>for(let i=1;i<=100;i++){document.write(`<option value="${i}">${i}</option>`);}</script>
+                    </select>
+                    <select id="gender" required>
+                        <option value="">Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label><i class="fas fa-id-card"></i> ID Proof</label>
+                <select id="idProof" required>
+                    <option value="">Select ID Proof</option>
+                    <option>Aadhaar</option>
+                    <option>PAN Card</option>
+                    <option>Passport</option>
+                </select>
+            </div>
+            <div>
+                <label><i class="fas fa-calendar-alt"></i> Date for Darshan</label>
+                <input type="date" id="date" required>
+            </div>
+            <div>
+                <label><i class="fas fa-clock"></i> Time Slot</label>
+                <select id="timeSlot" required>
+                    <option value="">Select Time Slot</option>
+                    <option>6:00 AM - 8:00 AM</option>
+                    <option>8:00 AM - 10:00 AM</option>
+                    <option>4:00 PM - 6:00 PM</option>
+                    <option>6:00 PM - 8:00 PM</option>
+                </select>
+            </div>
+            <div>
+                <label><i class="fas fa-phone-alt"></i> Mobile Number</label>
+                <input type="tel" id="mobile" required>
+            </div>
+            <div>
+                <label><i class="fas fa-envelope"></i> Email ID</label>
+                <input type="email" id="email" required>
+            </div>
+            <button type="submit" class="book-btn"><i class="fas fa-ticket-alt"></i> Book Now</button>
+        </form>
+    </main>
+</section>
+
+<!-- UPI Payment Page -->
+<section id="upi" class="hidden">
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Annamalaiyar_Temple_Main_Tower.jpg" alt="Sivan Temple">
+        UPI Payment
+    </header>
+    <main>
+        <h2>Select UPI App</h2>
+        <div class="upi-options">
+            <button onclick="goToPassword('Google Pay')">Google Pay</button>
+            <button onclick="goToPassword('PhonePe')">PhonePe</button>
+            <button onclick="goToPassword('Paytm')">Paytm</button>
+            <button onclick="goToPassword('BHIM UPI')">BHIM UPI</button>
+        </div>
+    </main>
+</section>
+
+<!-- Password Entry Page -->
+<section id="passwordPage" class="hidden">
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Annamalaiyar_Temple_Main_Tower.jpg" alt="Sivan Temple">
+        Enter UPI Password
+    </header>
+    <main>
+        <h2 id="upiAppName"></h2>
+        <input type="password" id="upiPassword" placeholder="Enter your UPI PIN" required>
+        <br><br>
+        <button class="btn" onclick="showPage('details')">Submit Payment</button>
+    </main>
+</section>
+
+<!-- Booking Details Page -->
+<section id="details" class="hidden">
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Annamalaiyar_Temple_Main_Tower.jpg" alt="Sivan Temple">
+        Booking Details
+    </header>
+    <main>
+        <h2>Your Booking Information</h2>
+        <p><b>Name:</b> <span id="d_name"></span></p>
+        <p><b>Age & Gender:</b> <span id="d_ageGender"></span></p>
+        <p><b>ID Proof:</b> <span id="d_idProof"></span></p>
+        <p><b>Date:</b> <span id="d_date"></span></p>
+        <p><b>Time Slot:</b> <span id="d_timeSlot"></span></p>
+        <p><b>Mobile:</b> <span id="d_mobile"></span></p>
+        <p><b>Email:</b> <span id="d_email"></span></p>
+        <br>
+        <button class="btn" onclick="showPage('updates')">View Latest Temple Updates</button>
+    </main>
+</section>
+
+<!-- Latest Updates Page -->
+<section id="updates" class="hidden">
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Annamalaiyar_Temple_Main_Tower.jpg" alt="Sivan Temple">
+        Latest Temple Updates
+    </header>
+    <main>
+        <ul class="updates">
+            <li>🌸 Special Pooja on August 15th for Independence Day</li>
+            <li>🕉 Temple closed for cleaning on August 20th (6 AM - 10 AM)</li>
+            <li>🙏 Extra Darshan slot added for August 25th evening</li>
+            <li>🎉 Vinayaka Chaturthi celebrations from September 5th to 7th</li>
+        </ul>
+        <br>
+        <button class="btn" onclick="showPage('thankyou')">Finish Booking</button>
+    </main>
+</section>
+
+<!-- Thank You Page -->
+<section id="thankyou" class="hidden">
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Annamalaiyar_Temple_Main_Tower.jpg" alt="Sivan Temple">
+        Thank You
+    </header>
+    <main style="text-align:center;">
+        <h2>🙏 Thank You for Booking 🙏</h2>
+        <p>We look forward to welcoming you to the temple.</p>
+        <p>May the divine blessings be with you always.</p>
+        <br>
+        <button class="btn" onclick="showPage('welcome')">Back to Home</button>
+    </main>
+</section>
+
+<script>
+function showPage(pageId){
+    document.querySelectorAll("section").forEach(sec=>sec.classList.add("hidden"));
+    document.getElementById(pageId).classList.remove("hidden");
+}
+document.getElementById("bookingForm").addEventListener("submit",function(event){
+    event.preventDefault();
+    document.getElementById("d_name").innerText=document.getElementById("name").value;
+    document.getElementById("d_ageGender").innerText=document.getElementById("age").value+", "+document.getElementById("gender").value;
+    document.getElementById("d_idProof").innerText=document.getElementById("idProof").value;
+    document.getElementById("d_date").innerText=document.getElementById("date").value;
+    document.getElementById("d_timeSlot").innerText=document.getElementById("timeSlot").value;
+    document.getElementById("d_mobile").innerText=document.getElementById("mobile").value;
+    document.getElementById("d_email").innerText=document.getElementById("email").value;
+    showPage('upi');
+});
+function goToPassword(appName){
+    document.getElementById("upiAppName").innerText="Payment via "+appName;
+    showPage('passwordPage');
+}
+</script>
+
+</body>
+</html>
